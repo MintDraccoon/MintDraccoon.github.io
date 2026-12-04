@@ -11,35 +11,12 @@ await Promise.all([
 
 
 
-// Header PFP Controls
-function setUpHeaderPfpControls(header) {
-	const emoji1 = header.querySelector(".header-emoji1");
-	const emoji2 = header.querySelector(".header-emoji2");
-	const pfpImg = document.querySelector(".about-box img");
-
-	if (!emoji1 || !emoji2 || !pfpImg) return;
-
-	emoji1.addEventListener("click", () => {
-		if (pfpImg.src.includes("pfp.webp")) {
-			pfpImg.src = "/assets/minty/fototeta.webp";
-		} else {
-			pfpImg.src = "/assets/minty/pfp.webp";
-		}
-	});
-
-	emoji2.addEventListener("click", () => {
-		pfpImg.classList.toggle("rainbow-hue");
-	});
-}
-
-
-
 // Greeting
 const greetingText = document.getElementById("greeting");
 if (greetingText) {
 	const hour = new Date().getHours();
 	const greetings = [
-		[5, "Why are you still awake, night creature? 💤"],
+		[5, "Still awake, night creature? 💤"],
 		[12, "Good morning, sleepy trashpanda! ☕"],
 		[18, "Good afternoon, hope you're causing chaos~ ✨"],
 		[22, "Good evening, raccoon adventurer! 🌌"],

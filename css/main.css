@@ -19,8 +19,6 @@
 	src: url(/assets/font/VT323-Regular.woff2) format('woff2');
 }
 
-
-
 ::-webkit-scrollbar { width: 12px; }
 ::-webkit-scrollbar-track { background: var(--color-background); border-radius: 10px; }
 ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #8fffb0, var(--color-main), #8fffb0); border: 2px solid var(--color-background); border-radius: 10px; box-shadow: 0 0 10px #8fffb0; }
@@ -38,7 +36,6 @@ body {
 body {
 	margin: 0;
 	padding: 0;
-	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
 	background: url("/assets/backgrounds/main_background.webp") no-repeat center center fixed;
@@ -126,11 +123,16 @@ h2 {
 /* Mobile View */
 @media (max-width: 768px) {
 	body {
-		font-size: 18px;
 		margin: 0;
-		padding: 0 0px;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
 		background: url("/assets/backgrounds/phone_background.webp") no-repeat center center fixed;
 		background-size: cover;
+		font-family: "VT323", monospace;
+		font-size: 18px;
+		color: var(--color-text);
+		cursor: var(--cursor);
 		}
 }
 
@@ -194,6 +196,7 @@ h2 {
 
 /* Footer */
 .site-footer {
+	width: 100%;
 	padding: 40px 0px 20px;
 	background-color: var(--color-background);
 	box-shadow: 0 -10px 15px var(--color-main);

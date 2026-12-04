@@ -71,7 +71,7 @@ InitializeBackground(
 
 
 
-const ThemeButton = document.getElementById("theme-toggle");
+const ThemeButton = document.getElementById("theme-btn");
 
 ThemeButton.addEventListener("click", () => {
 	const IsNight = document.body.classList.toggle("dark");
