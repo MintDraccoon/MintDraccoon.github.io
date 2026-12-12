@@ -1,17 +1,19 @@
 .content {
-	margin: 70px auto;
-	flex: 1;
+	width: 100%;
+	max-width: 100%;
+	margin: auto;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
 }
 
 .box {
-	max-width: 900px;
+	width: calc(100% - 60px);
+	max-width: 800px;
 	margin: 30px auto;
 	padding: 15px 32px 15px 32px;
+	box-sizing: border-box;
 	border-radius: 10px;
-	width: fit-content;
 	text-align: center;
 	background-color: var(--color-background);
 	box-shadow: 0 0 10px var(--color-main);
@@ -35,11 +37,7 @@
 /* Mobile View */
 @media (max-width: 768px) {
 	.box {
-		flex-direction: column;
-		align-items: center;
-		width: 100%;
-		max-width: 95%;
-		box-sizing: border-box;
-		text-align: center;
+		width: calc(100% - 30px);
+		padding: 15px;
 	}
 }
