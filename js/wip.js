@@ -16,10 +16,10 @@ const Background = document.getElementById("background");
 const Scenes = Background.querySelectorAll(".day, .night");
 
 const LayerSpeeds = {
-	mountains: 0.001,
-	"trees-back": 0.03,
-	"trees-front": 0.06,
-	oc: 0.005
+	mountains: -0.001,
+	"trees-back": -0.02,
+	"trees-front": -0.04,
+	oc: -0.005
 };
 
 let ScrollPosition = 0;
