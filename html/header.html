@@ -1,7 +1,22 @@
-<header class="site-header no-select">
-	<h1>
-		<a class="header-title" href="/">MintyPaws</a>
-	</h1>
+<header class="site-header">
+	<div class="header-inner">
+		<a class="header-brand" href="/" aria-label="MintyPaws home">
+			<img class="header-avatar" src="/assets/minty/pfp.webp" alt="">
+			<span class="header-brand-text">
+				<h1 class="header-title">MintyPaws</h1>
+				<span class="header-text">A little internet den for a Draccoon!</span>
+			</span>
+		</a>
 
-	<p class="header-text">A little internet den for a Draccoon!</p>
+		<nav class="site-nav" aria-label="Main navigation">
+			<a href="/">Home</a>
+			<a href="/vrchat/">VRChat Gallery</a>
+			<a href="/console/">M.I.N.T. Console</a>
+		</nav>
+
+		<div class="display-controls">
+			<button class="display-button" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light mode">🌙</button>
+			<button class="display-button font-button" id="font-toggle" type="button" aria-pressed="false" aria-label="Use a simpler font">Aa</button>
+		</div>
+	</div>
 </header>

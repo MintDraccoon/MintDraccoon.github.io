@@ -66,10 +66,68 @@ export async function loadComponent(FilePath, TargetId, { Content = {}, AfterLoa
 			}
 		}
 
+		if (TargetId === "header") {
+			initSiteSettings(Target);
+		}
+
 		await AfterLoad?.(Target);
 
 		return Target;
 	} catch (Error) {console.error(`[Components] Failed to load ${FilePath}:`, Error); throw Error;}
+}
+
+
+
+// Site Display Settings
+function initSiteSettings(Header) {
+	const ThemeToggle = Header.querySelector("#theme-toggle");
+	const FontToggle = Header.querySelector("#font-toggle");
+
+	if (!ThemeToggle || !FontToggle) return;
+
+	const SettingsKey = "mintypaws-display-settings";
+	let Theme = "dark";
+	let Font = "retro";
+
+	try {
+		const SavedSettings = JSON.parse(localStorage.getItem(SettingsKey) || "{}") || {};
+		Theme = SavedSettings.theme === "light" ? "light" : "dark";
+		Font = SavedSettings.font === "readable" ? "readable" : "retro";
+	} catch (Error) {
+		console.warn("Could not load display settings:", Error);
+	}
+
+	const SaveSettings = () => {
+		try {
+			localStorage.setItem(SettingsKey, JSON.stringify({ theme: Theme, font: Font }));
+		} catch (Error) {
+			console.warn("Could not save display settings:", Error);
+		}
+	};
+
+	const ApplySettings = () => {
+		document.body.classList.toggle("light-theme", Theme === "light");
+		document.body.classList.toggle("easy-font", Font === "readable");
+		ThemeToggle.textContent = Theme === "light" ? "☀️" : "🌙";
+		ThemeToggle.setAttribute("aria-pressed", Theme === "light");
+		ThemeToggle.setAttribute("aria-label", `Switch to ${Theme === "light" ? "dark" : "light"} mode`);
+		FontToggle.setAttribute("aria-pressed", Font === "readable");
+		FontToggle.setAttribute("aria-label", `Switch to the ${Font === "readable" ? "retro" : "simpler"} font`);
+	};
+
+	ThemeToggle.addEventListener("click", () => {
+		Theme = Theme === "dark" ? "light" : "dark";
+		ApplySettings();
+		SaveSettings();
+	});
+
+	FontToggle.addEventListener("click", () => {
+		Font = Font === "retro" ? "readable" : "retro";
+		ApplySettings();
+		SaveSettings();
+	});
+
+	ApplySettings();
 }
 
 

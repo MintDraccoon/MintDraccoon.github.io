@@ -17,5 +17,26 @@
 		<div class="throbber"></div>
 		<h2>Collecting Trash...</h2>
 	</div>
+
+	<div id="header"></div>
+
+	<main class="console-page">
+		<section class="console-window" aria-labelledby="console-title">
+			<div class="console-topbar">
+				<h1 id="console-title">M.I.N.T. // DEN TERMINAL</h1>
+				<button class="boot-button" id="boot-button" type="button" aria-label="Boot M.I.N.T. terminal">⏻ BOOT</button>
+			</div>
+
+			<div class="console-output" id="console-output" role="log" aria-live="polite" aria-label="Terminal output"></div>
+
+			<form class="console-input-row" id="console-form">
+				<label for="command-input">&gt;</label>
+				<input id="command-input" name="command" type="text" placeholder="Boot the terminal to begin..." autocomplete="off" spellcheck="false" disabled>
+				<button class="btn" type="submit">Run</button>
+			</form>
+		</section>
+	</main>
+
+	<div id="footer"></div>
 </body>
 </html>

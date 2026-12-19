@@ -20,51 +20,55 @@
 
 	<div id="header"></div>
 
-	<div class="content">
-		<div class="about-box box">
-			<img src="/assets/minty/pfp.webp" class="enlargeable no-select" alt="Profile Picture">
-			<div class="about-text">
-				<h2 id="greeting">Heya!</h2>
-				<p>You've found my little corner of the web.<br>There's probably something shiny around here, so go explore!</p>
-			</div>
-		</div>
+	<main>
+		<div class="content">
+			<section class="about-box box" aria-labelledby="greeting">
+				<img src="/assets/minty/pfp.webp" class="enlargeable no-select" alt="MintDraccoon profile picture">
+				<div class="about-text">
+					<h2 id="greeting">Heya!</h2>
+					<p>I'm MintDraccoon, and you've found my little corner of the web.<br>Take a look around, meet my Draccoon, or enjoy some raccoon nonsense!</p>
+				</div>
+			</section>
 
-		<div class="fun-fact-box box">
-			<h2>🦝 Raccoon Fun Fact of the Day</h2>
-			<p class="fun-fact" id="raccoonFact">Loading Fact...</p>
-		</div>
+			<section class="fun-fact-box box" aria-labelledby="fact-heading">
+				<h2 id="fact-heading">🦝 Raccoon Fun Fact of the Day</h2>
+				<p class="fun-fact" id="raccoonFact" aria-live="polite">Loading fact...</p>
+			</section>
 
-		<div class="image-box box">
-			<h2>🎨 Random Raccoon Picture</h2>
-			<div class="image-wrapper no-select">
-				<div class="image-loading" id="image-loader">
-					<div class="image-spinner"></div>
+			<section class="image-box box" aria-labelledby="raccoon-picture-heading">
+				<h2 id="raccoon-picture-heading">🎨 Random Raccoon Picture</h2>
+				<div class="image-wrapper">
+					<div class="image-loading" id="image-loader" role="status" aria-label="Loading raccoon picture">
+						<div class="image-spinner"></div>
+					</div>
+
+					<img class="enlargeable" id="image-img" alt="A random raccoon picture">
 				</div>
 
-				<img class="enlargeable" id="image-img" alt="A fun raccoon image appears here!">
-			</div>
-
-			<div class="image-box-subtext"><sup>Click the pic for a closer look!</sup></div>
-			<button class="btn" id="next-img-btn">Show another!</button>
+				<p class="image-box-subtext">Click the picture for a closer look!</p>
+				<button class="btn" id="next-img-btn" type="button">Show another!</button>
+			</section>
 		</div>
-	</div>
 
+		<section class="explore-section" aria-labelledby="explore-heading">
+			<h2 id="explore-heading">Where to next?</h2>
+			<div class="feature-container">
+				<a href="/console/" class="feature-box">
+					<h3>M.I.N.T.'s Console 💻</h3>
+					<p>Step into my OC's den and uncover more about the creature behind the screen.</p>
+					<span class="feature-link">Visit the console →</span>
+					<span class="feature-status">IN PROGRESS</span>
+				</a>
 
-	<div class="feature-container">
-		<a href="/console/" class="feature-box">
-			<h2>The Den 💻</h2>
-			<p>Curious about the creature behind the screen? Get to know my OC and explore my little den!</p>
-			<span class="feature-link">Explore the den →</span>
-			<span class="feature-status">WORK IN PROGRESS</span>
-		</a>
-
-		<a href="/vrchat/" class="feature-box">
-			<h2>VRChat Pictures 📸</h2>
-			<p>A collection of virtual adventures, silly moments and memories worth keeping.</p>
-			<span class="feature-link">Explore the gallery →</span>
-			<span class="feature-status">AVAILABLE NOW</span>
-		</a>
-	</div>
+				<a href="/vrchat/" class="feature-box">
+					<h3>VRChat Gallery 📸</h3>
+					<p>A collection of virtual adventures, silly moments, and memories worth keeping.</p>
+					<span class="feature-link">Explore the gallery →</span>
+					<span class="feature-status">AVAILABLE NOW</span>
+				</a>
+			</div>
+		</section>
+	</main>
 
 	<div id="footer"></div>
 </body>
