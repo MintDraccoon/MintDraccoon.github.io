@@ -91,7 +91,7 @@
 	box-sizing: border-box;
 	border: var(--border);
 	border-radius: var(--radius);
-	background-color: var(--surface);
+	background-color: var(--color-background);
 	box-shadow: var(--glow);
 }
 
@@ -105,7 +105,7 @@
 	min-height: 230px;
 	box-sizing: border-box;
 	border-radius: var(--radius);
-	background-color: var(--surface);
+	background-color: var(--color-background);
 	box-shadow: var(--glow);
 	border: 2px dashed transparent;
 	color: var(--color-text);
