@@ -113,5 +113,6 @@ function initializeButtons() {
 		nextImageButton.addEventListener("click", nextImg);
 		nextImg();
 	}
+}
 
-initializeButtons();
+	initializeButtons();
