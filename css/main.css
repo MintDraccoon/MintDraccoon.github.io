@@ -298,6 +298,11 @@ h2 {
 	box-shadow: 0 2px 0 var(--color-main), 0 0 10px var(--color-main);
 }
 
+.site-nav a:active {
+	transform: translateY(2px);
+	box-shadow: 0 0 10px var(--color-main);
+}
+
 .display-controls {
 	display: flex;
 	align-items: center;
@@ -313,6 +318,7 @@ h2 {
 	font: inherit;
 	font-size: 1.4em;
 	line-height: 1;
+	cursor: var(--pointer);
 	color: var(--color-text);
 	background-color: var(--color-background);
 	border: 1px solid var(--color-background-alt);
@@ -327,14 +333,9 @@ h2 {
 	box-shadow: 0 2px 0 var(--color-main), 0 0 10px var(--color-main);
 }
 
-.display-button:focus-visible,
-.site-nav a:focus-visible {
-	outline: 2px solid var(--color-main);
-	outline-offset: 3px;
-}
-
-.display-button {
-	cursor: var(--pointer);
+.display-button:active {
+	transform: translateY(2px);
+	box-shadow: 0 0 10px var(--color-main);
 }
 
 .font-button {
@@ -405,6 +406,12 @@ body > #footer {
 	text-decoration: underline;
 	background-color: var(--color-background-alt);
 	box-shadow: 0 2px 0 var(--color-main), 0 0 10px var(--color-main);
+}
+
+.footer-social a:active,
+.footer-legal a:active {
+	transform: translateY(2px);
+	box-shadow: 0 0 10px var(--color-main);
 }
 
 .footer-copyright {
