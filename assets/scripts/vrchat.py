@@ -1,67 +1,67 @@
 from PIL import Image, ImageDraw, ImageFont
 import os
 
-Folder = r"..\vrchat"
-MaxWidth = 1920
-MaxHeight = 1080
-Quality = 75
-ValidExtensions = (".png", ".jpg", ".jpeg")
+folder = r"..\vrchat"
+max_width = 1920
+max_height = 1080
+quality = 75
+valid_extensions = (".png", ".jpg", ".jpeg")
 
-ImageFiles = [
-    file for file in os.listdir(Folder)
-    if file.lower().endswith(ValidExtensions)
+image_files = [
+    file for file in os.listdir(folder)
+    if file.lower().endswith(valid_extensions)
 ]
-ImageFiles.sort(key=lambda file: os.path.getmtime(os.path.join(Folder, file)))
+image_files.sort(key=lambda file: os.path.getmtime(os.path.join(folder, file)))
 
-ExistingNumbers = []
-for file in os.listdir(Folder):
+existing_numbers = []
+for file in os.listdir(folder):
     if file.lower().endswith(".webp"):
         try:
             name_part = os.path.splitext(file)[0]
             number = int(name_part.split()[-1])
-            ExistingNumbers.append(number)
+            existing_numbers.append(number)
         except (ValueError, IndexError):
             pass
 
-NextNumber = max(ExistingNumbers, default=0) + 1
+next_number = max(existing_numbers, default=0) + 1
 
-FontPath = os.path.expandvars(r"%LOCALAPPDATA%\Microsoft\Windows\Fonts\EduTASBeginner-VariableFont_wght.ttf")
+font_path = os.path.expandvars(r"%LOCALAPPDATA%\Microsoft\Windows\Fonts\EduTASBeginner-VariableFont_wght.ttf")
 try:
-    Font = ImageFont.truetype(FontPath, 18)
+    font = ImageFont.truetype(font_path, 18)
 except IOError:
-    Font = ImageFont.load_default()
+    font = ImageFont.load_default()
 
-for file in ImageFiles:
-    InputPath = os.path.join(Folder, file)
-    OutputPath = os.path.join(Folder, f"vrchat {NextNumber}.webp")
+for file in image_files:
+    input_path = os.path.join(folder, file)
+    output_path = os.path.join(folder, f"vrchat {next_number}.webp")
 
-    ImageObject = Image.open(InputPath).convert("RGB")
+    image_object = Image.open(input_path).convert("RGB")
 
-    ImageObject.thumbnail(
-        (MaxWidth, MaxHeight),
+    image_object.thumbnail(
+        (max_width, max_height),
         Image.Resampling.LANCZOS
     )
 
-    Draw = ImageDraw.Draw(ImageObject)
-    Text = "@MintDraccoon"
+    draw = ImageDraw.Draw(image_object)
+    text = "@MintDraccoon"
 
-    BoundingBox = Draw.textbbox((0, 0), Text, font=Font)
-    TextWidth = BoundingBox[2] - BoundingBox[0]
-    TextHeight = BoundingBox[3] - BoundingBox[1]
+    bounding_box = draw.textbbox((0, 0), text, font=font)
+    text_width = bounding_box[2] - bounding_box[0]
+    text_height = bounding_box[3] - bounding_box[1]
 
-    Margin = 12
-    X = ImageObject.width - TextWidth - Margin
-    Y = ImageObject.height - TextHeight - Margin
+    margin = 12
+    x = image_object.width - text_width - margin
+    y = image_object.height - text_height - margin
 
-    Draw.text(
-        (X, Y),
-        Text,
-        font=Font,
+    draw.text(
+        (x, y),
+        text,
+        font=font,
         fill=(173, 235, 179)
     )
 
-    ImageObject.save(OutputPath, "WEBP", quality=Quality, method=6)
-    print(f"{file} -> vrchat {NextNumber}.webp")
-    NextNumber += 1
+    image_object.save(output_path, "WEBP", quality=quality, method=6)
+    print(f"{file} -> vrchat {next_number}.webp")
+    next_number += 1
 
 print("Done!")

@@ -1,4 +1,4 @@
-.console-page {
+.terminal-page {
 	width: 100%;
 	max-width: var(--content-width);
 	margin: auto;
@@ -6,7 +6,7 @@
 	box-sizing: border-box;
 }
 
-.console-window {
+.terminal-window {
 	padding: 18px;
 	border: 1px solid var(--color-main);
 	border-radius: var(--radius);
@@ -14,7 +14,7 @@
 	box-shadow: var(--glow);
 }
 
-.console-topbar {
+.terminal-topbar {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -23,13 +23,13 @@
 	border-bottom: 1px solid var(--color-background-alt);
 }
 
-.console-topbar h1 {
+.terminal-topbar h1 {
 	margin: 0;
 	font-size: 1.4em;
 	text-align: left;
 }
 
-.console-topbar span {
+.terminal-topbar span {
 	font-size: 0.8em;
 }
 
@@ -53,8 +53,8 @@
 	cursor: wait;
 }
 
-.console-output {
-	height: clamp(220px, 42vh, 360px);
+.terminal-output {
+	height: clamp(320px, 60vh, 640px);
 	overflow-y: auto;
 	padding: 10px 4px;
 	box-sizing: border-box;
@@ -62,42 +62,46 @@
 	scrollbar-color: var(--color-main) var(--color-background-alt);
 }
 
-.console-output p {
+.terminal-output p {
 	margin: 8px 0;
 	text-align: left;
 }
 
-.console-command,
-.console-result {
+.terminal-command,
+.terminal-result {
 	color: var(--color-main);
 }
 
-.console-error {
+.terminal-error {
 	color: #ff9a9a;
 }
 
-.console-boot-line {
+.terminal-boot-line {
 	color: var(--color-main);
 }
 
-.console-splash,
-.console-splash-title,
-.console-splash-note {
+.terminal-splash-note {
 	text-align: center !important;
 }
 
-.console-splash-title {
-	color: var(--color-main);
-	font-size: 1.2em;
+.terminal-output .terminal-splash-art {
+	width: max-content;
+	max-width: 100%;
+	margin-inline: auto;
+	font-size: clamp(5px, 1.5vw, 12px);
+	line-height: 1;
+	text-align: left !important;
+	white-space: pre;
+	overflow-x: auto;
 }
 
-.console-splash-note {
+.terminal-splash-note {
 	margin-top: 16px !important;
 	font-size: 0.9em;
 	opacity: 0.8;
 }
 
-.console-input-row {
+.terminal-input-row {
 	display: flex;
 	align-items: center;
 	gap: 10px;
@@ -105,11 +109,11 @@
 	border-top: 1px solid var(--color-background-alt);
 }
 
-.console-input-row label {
+.terminal-input-row label {
 	font-size: 1.3em;
 }
 
-.console-input-row input {
+.terminal-input-row input {
 	min-width: 0;
 	flex: 1;
 	padding: 8px;
@@ -121,15 +125,15 @@
 }
 
 @media (max-width: 600px) {
-	.console-page {
+	.terminal-page {
 		padding: 20px 12px;
 	}
 
-	.console-window {
+	.terminal-window {
 		padding: 12px;
 	}
 
-	.console-output {
-		height: 42vh;
+	.terminal-output {
+		height: 60vh;
 	}
 }

@@ -1,26 +1,3 @@
-.content {
-	width: 100%;
-	max-width: 100%;
-	margin: auto;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-}
-
-.box {
-	width: calc(100% - 60px);
-	max-width: 800px;
-	margin: 30px auto;
-	padding: 20px 32px;
-	box-sizing: border-box;
-	border-radius: var(--radius);
-	text-align: center;
-	background-color: var(--surface);
-	box-shadow: var(--glow);
-}
-
-
-
 .about-box {
 	display: flex;
 	align-items: center;

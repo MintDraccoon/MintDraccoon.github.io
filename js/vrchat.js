@@ -4,96 +4,85 @@ initLoader();
 initEnlargeable();
 
 await Promise.all([
-	loadComponent("/html/header.html", "header", { content: { ".header-text": "Look at my Cool VRchat pictures hehe!" }}),
+	loadComponent("/html/header.html", "header"),
 	loadComponent("/html/footer.html", "footer")
 ]).catch(console.error);
 
 
 
-// Gallery
-const Gallery = document.getElementById("gallery");
-const MaxImage = 156;
-const ImagePath = "../assets/vrchat/vrchat NUMBER.webp";
+// gallery
+const gallery = document.getElementById("gallery");
+const maxImage = 156;
+const imagePath = "../assets/vrchat/vrchat NUMBER.webp";
 
-for (let ImageNumber = MaxImage; ImageNumber >= 1; ImageNumber--) {
-	const Item = document.createElement("div");
-	const Loader = document.createElement("div");
-	const Water = document.createElement("div");
-	const ImageElement = document.createElement("img");
+for (let imageNumber = maxImage; imageNumber >= 1; imageNumber--) {
+	const item = document.createElement("div");
+	const loader = document.createElement("div");
+	const water = document.createElement("div");
+	const imageElement = document.createElement("img");
 
-	Item.className = "gallery-item";
-	Loader.className = "gallery-loader";
-	Water.className = "gallery-water";
-	ImageElement.className = "enlargeable";
-	ImageElement.alt = `VRChat image ${ImageNumber}`;
+	item.className = "gallery-item";
+	loader.className = "gallery-loader";
+	water.className = "gallery-water";
+	imageElement.className = "enlargeable";
+	imageElement.alt = `VRChat image ${imageNumber}`;
 
-	Loader.appendChild(Water);
-	Item.append(Loader, ImageElement);
-	Gallery.appendChild(Item);
+	loader.appendChild(water);
+	item.append(loader, imageElement);
+	gallery.appendChild(item);
 }
 
-async function LoadImage(Item, ImageNumber, Index) {
-	const Loader = Item.querySelector(".gallery-loader");
-	const Water = Item.querySelector(".gallery-water");
-	const ImageElement = Item.querySelector("img");
+async function loadImage(item, imageNumber, index) {
+	const loader = item.querySelector(".gallery-loader");
+	const water = item.querySelector(".gallery-water");
+	const imageElement = item.querySelector("img");
 
 	try {
-		const Response = await fetch(ImagePath.replace("NUMBER", ImageNumber));
+		const response = await fetch(imagePath.replace("NUMBER", imageNumber));
 
-		if (!Response.ok) {
-			throw new Error(`Failed to load image ${ImageNumber}`);
+		if (!response.ok) {
+			throw new Error(`Failed to load image ${imageNumber}`);
 		}
 
-		const Total = parseInt(Response.headers.get("content-length")) || 0;
-		const Reader = Response.body.getReader();
-		const Chunks = [];
-		let Loaded = 0;
+		const total = parseInt(response.headers.get("content-length")) || 0;
+		const reader = response.body.getReader();
+		const chunks = [];
+		let loaded = 0;
 
 		while (true) {
-			const { done, value } = await Reader.read();
+			const { done, value } = await reader.read();
 
 			if (done) break;
 
-			Chunks.push(value);
-			Loaded += value.length;
+			chunks.push(value);
+			loaded += value.length;
 
-			if (Total) {
-				Water.style.setProperty("--progress", `${Loaded / Total * 100}%`);
+			if (total) {
+				water.style.setProperty("--progress", `${loaded / total * 100}%`);
 			}
 		}
 
-		const ImageData = new Blob(Chunks);
-		ImageElement.src = URL.createObjectURL(ImageData);
+		const imageData = new Blob(chunks);
+		imageElement.src = URL.createObjectURL(imageData);
 
-		await ImageElement.decode();
+		await imageElement.decode();
 
-		Water.style.setProperty("--progress", "100%");
+		water.style.setProperty("--progress", "100%");
 
-		const Delay = Math.max(30, 300 * Math.pow(0.95, Index));
-		await new Promise(Resolve => setTimeout(Resolve, Delay));
+		const delay = Math.max(0, 100 * Math.pow(0.102, index));
+		await new Promise(resolve => setTimeout(resolve, delay));
 
-		Item.classList.add("loaded");
-	} catch (Error) {
-		console.error(`Image ${ImageNumber} failed:`, Error);
-		Loader.remove();
+		item.classList.add("loaded");
+	} catch (error) {
+		console.error(`Image ${imageNumber} failed:`, error);
+		loader.remove();
 	}
 }
 
-async function LoadImages() {
-	for (let Index = 0; Index < Gallery.children.length; Index++) {
-		await LoadImage(Gallery.children[Index], MaxImage - Index, Index);
+async function loadImages() {
+	for (let index = 0; index < gallery.children.length; index++) {
+		await loadImage(gallery.children[index], maxImage - index, index);
 	}
 }
 
-LoadImages();
-
-
-
-// Initializing Buttons
-function initializeButtons() {
-	document.querySelectorAll(".enlargeable").forEach((img) => {
-		img.style.cursor = "url(/assets/cursor/pointer.png), pointer";
-	});
-}
-
-initializeButtons();
+loadImages();

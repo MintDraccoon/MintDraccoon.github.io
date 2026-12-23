@@ -1,14 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="description" content="A little internet den for a Draccoon!">
 	<title>MintyPaws: Legal</title>
 	<link rel="icon" type="image/x-icon" href="/assets/minty/pfp.webp">
 	<link rel="preload" href="/assets/font/VT323-Regular.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="/css/main.css">
-	<link rel="stylesheet" href="/css/legal.css">
 	<script type="module" src="/js/legal.js"></script>
 </head>
 
@@ -30,18 +29,10 @@
 
 		<div class="box" id="privacy">
 			<h2>Privacy Policy</h2>
-			<p>
-				This site is hosted and delivered through Cloudflare. When you visit, Cloudflare processes connection and request data, including your IP address, to deliver and protect the site. Cloudflare also provides traffic and security analytics to the site operator. The exact data and retention depend on the Cloudflare products and account settings in use. More information is available in <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's Privacy Policy</a> and its <a href="https://developers.cloudflare.com/analytics/types-of-analytics/" target="_blank" rel="noopener noreferrer">Analytics documentation</a>.
-			</p>
-			<p>
-				The site stores your light or dark theme and font choice in your browser's local storage. It is not used for analytics.
-			</p>
-			<p>
-				The optional /ip console command requests your public IP address from <a href="https://mintypaws.de/api/ip">/api/ip</a>. That request is sent only after you enter the command. The endpoint is intended to be a Cloudflare Worker(Not an actual human, just a bot) that returns the address to display in the console; the site does not send it to any IP lookup service or getting stored.
-			</p>
-			<p>
-				No optional advertising or analytics cookies are currently set by the website code. If optional cookies or other consent-based data collection are added, they will be described here and will not be enabled before you choose to allow them. Cloudflare may use technically necessary cookies for security or service operation; see <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/" target="_blank" rel="noopener noreferrer">Cloudflare's cookie information</a> for details.
-			</p>
+
+			<p>This site is hosted and delivered through Cloudflare. When you visit, Cloudflare processes connection and request data, including your IP address, to deliver and protect the site. Cloudflare also provides traffic and security analytics to the site operator. The exact data and retention depend on the Cloudflare products and account settings in use. More information is available in <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's Privacy Policy</a> and its <a href="https://developers.cloudflare.com/analytics/types-of-analytics/" target="_blank" rel="noopener noreferrer">Analytics documentation</a>.</p>
+			<p>This website's code does not currently set any optional advertising or analytics cookies. Your theme and font choices are saved in your browser's local storage so the site can remember them; they are not used for analytics. Cloudflare may use technically necessary cookies for security or service operation (see <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/" target="_blank" rel="noopener noreferrer">Cloudflare's cookie information</a>). If optional cookies or other consent-based data collection are added, they will be described here and will not be enabled before you choose to allow them.</p>
+			<p>The optional ip terminal command requests your public IP address from <a href="https://mintypaws.de/api/ip">/api/ip</a>. That request is sent only after you enter the command. The endpoint is intended to be a Cloudflare Worker(Not an actual human, just a bot) that returns the address to display in the terminal; the site does not send it to any IP lookup service or getting stored.</p>
 		</div>
 
 		<div class="box" id="imprint">
@@ -196,5 +187,39 @@
 	</div>
 
 	<div id="footer"></div>
+
+	<script type="module">
+		import { initLoader, loadComponent } from './main.js';
+
+		initLoader();
+
+		await Promise.all([
+			loadComponent("/html/header.html", "header"),
+			loadComponent("/html/footer.html", "footer")
+		]).catch(console.error);
+
+
+
+		// Expand License
+		function toggleLicense() {
+	    const details = document.getElementById("license-details");
+	    const button = document.getElementById("license-toggle");
+	    const isOpen = details.classList.toggle("is-open");
+	    button.setAttribute("aria-expanded", isOpen);
+	    button.textContent = isOpen ? "Show less" : "Show full license";
+		}
+
+
+
+		// Initializing Buttons
+		function initializeButtons() {
+			const licenseButton = document.getElementById("license-toggle");
+	    if (licenseButton) {
+	        licenseButton.addEventListener("click", toggleLicense);
+	    }
+		}
+
+		initializeButtons();
+	</script>
 </body>
 </html>

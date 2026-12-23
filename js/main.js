@@ -1,31 +1,31 @@
-// Loader
+// loader
 export function initLoader() {
-	const Loader = document.getElementById("loader");
-	if (!Loader) return;
+	const loader = document.getElementById("loader");
+	if (!loader) return;
 
-	let IsHidden = false;
+	let isHidden = false;
 
-	const RemoveLoader = () => Loader.remove();
+	const removeLoader = () => loader.remove();
 
-	const HideLoader = () => {
-		if (IsHidden) return;
-		IsHidden = true;
+	const hideLoader = () => {
+		if (isHidden) return;
+		isHidden = true;
 
-		Loader.classList.add("fade-out");
-		Loader.addEventListener("transitionend", RemoveLoader, { once: true });
+		loader.classList.add("fade-out");
+		loader.addEventListener("transitionend", removeLoader, { once: true });
 
-		setTimeout(RemoveLoader, 1500);
+		setTimeout(removeLoader, 1500);
 	};
 
-	const SafetyTimer = setTimeout(HideLoader, 1500);
+	const safetyTimer = setTimeout(hideLoader, 1500);
 
 	if (document.readyState === "complete") {
-		clearTimeout(SafetyTimer);
-		HideLoader();
+		clearTimeout(safetyTimer);
+		hideLoader();
 	} else {
 		window.addEventListener("load", () => {
-			clearTimeout(SafetyTimer);
-			HideLoader();
+			clearTimeout(safetyTimer);
+			hideLoader();
 		}, { once: true });
 	}
 }
@@ -33,101 +33,110 @@ export function initLoader() {
 
 
 // Load Components
-const ComponentCache = new Map();
+const componentCache = new Map();
 
-export async function loadComponent(FilePath, TargetId, { Content = {}, AfterLoad } = {}) {
-	const Target = document.getElementById(TargetId);
+export async function loadComponent(filePath, targetId, { content = {}, afterLoad } = {}) {
+	const target = document.getElementById(targetId);
 
-	if (!Target) {throw new Error(`[Components] Target #${TargetId} not found`);}
+	if (!target) {
+		throw new Error(`[Components] target #${targetId} not found`);
+	}
 
 	try {
-		let HTML = ComponentCache.get(FilePath);
+		let html = componentCache.get(filePath);
 
-		if (HTML === undefined) {
-			const Response = await fetch(FilePath);
+		if (html === undefined) {
+			const response = await fetch(filePath);
 
-			if (!Response.ok) {throw new Error(`${Response.status} ${Response.statusText}`);}
+			if (!response.ok) {
+				throw new Error(`${response.status} ${response.statusText}`);
+			}
 
-			HTML = await Response.text();
-			ComponentCache.set(FilePath, HTML);
+			html = await response.text();
+			componentCache.set(filePath, html);
 		}
 
-		Target.innerHTML = HTML;
+		target.innerHTML = html;
 
-		for (const [Selector, Data] of Object.entries(Content)) {
-			const Element = Target.querySelector(Selector);
+		for (const [selector, data] of Object.entries(content)) {
+			const element = target.querySelector(selector);
 
-			if (!Element) {throw new Error(`Element "${Selector}" not found in ${FilePath}`);}
+			if (!element) {
+				throw new Error(`Element "${selector}" not found in ${filePath}`);
+			}
 
-			if (typeof Data === "object" && Data !== null && "html" in Data) {
-				Element.innerHTML = Data.html;
+			if (typeof data === "object" && data !== null && "html" in data) {
+				element.innerHTML = data.html;
 			} else {
-				Element.textContent = Data;
+				element.textContent = data;
 			}
 		}
 
-		if (TargetId === "header") {
-			initSiteSettings(Target);
+		if (targetId === "header") {
+			initSiteSettings(target);
 		}
 
-		await AfterLoad?.(Target);
+		await afterLoad?.(target);
 
-		return Target;
-	} catch (Error) {console.error(`[Components] Failed to load ${FilePath}:`, Error); throw Error;}
+		return target;
+	} catch (error) {
+		console.error(`[Components] Failed to load ${filePath}:`, error);
+		throw error;
+	}
 }
 
 
 
 // Site Display Settings
-function initSiteSettings(Header) {
-	const ThemeToggle = Header.querySelector("#theme-toggle");
-	const FontToggle = Header.querySelector("#font-toggle");
+function initSiteSettings(header) {
+	const themeToggle = header.querySelector("#theme-toggle");
+	const fontToggle = header.querySelector("#font-toggle");
 
-	if (!ThemeToggle || !FontToggle) return;
+	if (!themeToggle || !fontToggle) return;
 
-	const SettingsKey = "mintypaws-display-settings";
-	let Theme = "dark";
-	let Font = "retro";
+	const settingsKey = "mintypaws-display-settings";
+	let theme = "dark";
+	let font = "retro";
 
 	try {
-		const SavedSettings = JSON.parse(localStorage.getItem(SettingsKey) || "{}") || {};
-		Theme = SavedSettings.theme === "light" ? "light" : "dark";
-		Font = SavedSettings.font === "readable" ? "readable" : "retro";
-	} catch (Error) {
-		console.warn("Could not load display settings:", Error);
+		const savedSettings = JSON.parse(localStorage.getItem(settingsKey) || "{}") || {};
+		theme = savedSettings.theme === "light" ? "light" : "dark";
+		font = savedSettings.font === "readable" ? "readable" : "retro";
+	} catch (error) {
+		console.warn("Could not load display settings:", error);
 	}
 
-	const SaveSettings = () => {
+	const saveSettings = () => {
 		try {
-			localStorage.setItem(SettingsKey, JSON.stringify({ theme: Theme, font: Font }));
-		} catch (Error) {
-			console.warn("Could not save display settings:", Error);
+			localStorage.setItem(settingsKey, JSON.stringify({ theme: theme, font: font }));
+		} catch (error) {
+			console.warn("Could not save display settings:", error);
 		}
 	};
 
-	const ApplySettings = () => {
-		document.body.classList.toggle("light-theme", Theme === "light");
-		document.body.classList.toggle("easy-font", Font === "readable");
-		ThemeToggle.textContent = Theme === "light" ? "☀️" : "🌙";
-		ThemeToggle.setAttribute("aria-pressed", Theme === "light");
-		ThemeToggle.setAttribute("aria-label", `Switch to ${Theme === "light" ? "dark" : "light"} mode`);
-		FontToggle.setAttribute("aria-pressed", Font === "readable");
-		FontToggle.setAttribute("aria-label", `Switch to the ${Font === "readable" ? "retro" : "simpler"} font`);
+	const applySettings = () => {
+		document.body.classList.toggle("light-theme", theme === "light");
+		document.body.classList.toggle("easy-font", font === "readable");
+		themeToggle.textContent = theme === "light" ? "☀️" : "🌙";
+		themeToggle.setAttribute("aria-pressed", theme === "light");
+		themeToggle.setAttribute("aria-label", "Light mode");
+		fontToggle.setAttribute("aria-pressed", font === "readable");
+		fontToggle.setAttribute("aria-label", "Readable font");
 	};
 
-	ThemeToggle.addEventListener("click", () => {
-		Theme = Theme === "dark" ? "light" : "dark";
-		ApplySettings();
-		SaveSettings();
+	themeToggle.addEventListener("click", () => {
+		theme = theme === "dark" ? "light" : "dark";
+		applySettings();
+		saveSettings();
 	});
 
-	FontToggle.addEventListener("click", () => {
-		Font = Font === "retro" ? "readable" : "retro";
-		ApplySettings();
-		SaveSettings();
+	fontToggle.addEventListener("click", () => {
+		font = font === "retro" ? "readable" : "retro";
+		applySettings();
+		saveSettings();
 	});
 
-	ApplySettings();
+	applySettings();
 }
 
 
@@ -135,20 +144,44 @@ function initSiteSettings(Header) {
 // Enlargeable
 export function initEnlargeable() {
 	document.addEventListener("click", (event) => {
+		if (!(event.target instanceof Element)) return;
+
 		const img = event.target.closest(".enlargeable");
 		if (!img) return;
 
-		const overlay = document.createElement("div");
-		overlay.classList.add("img-overlay");
+		const lightbox = document.createElement("div");
+		lightbox.classList.add("image-lightbox");
+		lightbox.setAttribute("role", "dialog");
+		lightbox.setAttribute("aria-modal", "true");
+		lightbox.tabIndex = -1;
 
-		const bigImg = document.createElement("img");
-		bigImg.src = img.src;
-		bigImg.alt = img.alt;
-		bigImg.classList.add("img-popup");
+		const enlargedImage = document.createElement("img");
+		enlargedImage.src = img.src;
+		enlargedImage.alt = img.alt;
+		lightbox.setAttribute("aria-label", img.alt || "Enlarged image");
 
-		overlay.appendChild(bigImg);
-		document.body.appendChild(overlay);
+		lightbox.appendChild(enlargedImage);
+		document.body.appendChild(lightbox);
+		lightbox.focus();
 
-		overlay.addEventListener("click", () => {overlay.remove();});
+		const closeLightbox = () => {
+			lightbox.remove();
+			document.removeEventListener("keydown", handleKeydown);
+		};
+
+		const handleKeydown = (keyEvent) => {
+			if (keyEvent.key === "Escape") {
+				closeLightbox();
+			} else if (keyEvent.key === "Tab") {
+				keyEvent.preventDefault();
+				lightbox.focus();
+			}
+		};
+
+		document.addEventListener("keydown", handleKeydown);
+
+		lightbox.addEventListener("click", (clickEvent) => {
+			if (clickEvent.target === lightbox) closeLightbox();
+		});
 	});
 }

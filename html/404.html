@@ -5,22 +5,39 @@ permalink: /404.html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8"/>
-	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-	<meta name="description" content="A little internet den for a Draccoon!">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="This page got lost somewhere in the den.">
 	<title>MintyPaws: 404</title>
-	<link rel="icon" type="image/x-icon" href="/assets/minty/pfp.webp">
+	<link rel="icon" type="image/webp" href="/assets/minty/pfp.webp">
 	<link rel="preload" href="/assets/font/VT323-Regular.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="/css/main.css">
 </head>
 
 <body>
-	<div class="lost-content">
-		<div class="lost-box">
-			<h1>404 - Page not found</h1>
-			<p>Whoops! Looks like you're lost in the void 🌀</p>
-			<a href="../">Take me back to safety</a>
-		</div>
+	<div id="loader" class="loader" aria-label="Loading page">
+		<div class="throbber" aria-hidden="true"></div>
+		<span>Finding the den...</span>
 	</div>
+
+	<div id="header"></div>
+
+	<main class="box">
+		<h1>This page doesn't exist // 404</h1>
+		<h3>Looks like you're lost. Let's get you back somewhere familiar.</h3>
+		<h3><a href="/">← Go Back</a></h3>
+	</main>
+
+	<div id="footer"></div>
+
+	<script type="module">
+		import { initLoader, loadComponent } from "/js/main.js";
+
+		initLoader();
+		await Promise.all([
+			loadComponent("/html/header.html", "header"),
+			loadComponent("/html/footer.html", "footer")
+		]).catch(console.error);
+	</script>
 </body>
 </html>

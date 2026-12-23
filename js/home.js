@@ -28,7 +28,7 @@ if (greetingText) {
 
 
 // Raccoon Facts
-const factElement = document.getElementById("raccoonFact");
+const factElement = document.getElementById("raccoon-fact");
 if (factElement) {
 	const facts = [
 		"Raccoons can rotate their hind feet 180° to climb down trees headfirst.",
@@ -113,10 +113,5 @@ function initializeButtons() {
 		nextImageButton.addEventListener("click", nextImg);
 		nextImg();
 	}
-
-	document.querySelectorAll(".enlargeable").forEach((img) => {
-		img.style.cursor = "url(/assets/cursor/pointer.png), pointer";
-	});
-}
 
 initializeButtons();

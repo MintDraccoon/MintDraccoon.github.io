@@ -1,11 +1,16 @@
 /* Root Stuff */
 :root {
+	--cursor: url(/assets/cursor/cursor.png), default;
+	--pointer: url(/assets/cursor/pointer.png), pointer;
+	--font: 'VT323', monospace;
+
 	--color-background: #111;
 	--color-background-alt: #424242;
 	--color-main: #addeb3;
 	--color-text: #addeb3;
 	--color-link: #58855C;
 	--color-accent: #0D3311;
+
 	--page-width: 1200px;
 	--content-width: 900px;
 	--spacing: 24px;
@@ -13,9 +18,6 @@
 	--border: 1px solid var(--color-main);
 	--surface: #111;
 	--glow: 0 0 12px var(--color-main);
-
-	--cursor: url(/assets/cursor/cursor.png), default;
-	--pointer: url(/assets/cursor/pointer.png), pointer;
 }
 
 @font-face {
@@ -46,12 +48,29 @@ body {
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
+	font-family: var(--font);
+	font-size: 20px;
 	background: url("/assets/backgrounds/main_background.webp") no-repeat center center fixed;
 	background-size: cover;
-	font-family: "VT323", monospace;
-	font-size: 20px;
 	color: var(--color-text);
 	cursor: var(--cursor);
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}
+
+button {
+	cursor: var(--pointer);
+	padding: 5px;
+	margin: 5px;
+	color: var(--color-text);
+	background-color: var(--color-background);
+	border: 2px dashed var(--color-main);
+	border-radius: 10px;
 }
 
 a {
@@ -96,7 +115,7 @@ h2 {
 	cursor: var(--cursor);
 }
 
-.img-overlay {
+.image-lightbox {
 	position: fixed;
 	inset: 0;
 	background-color: rgba(0, 0, 0, 0.85);
@@ -106,7 +125,7 @@ h2 {
 	z-index: 9999;
 }
 
-.img-popup {
+.image-lightbox img {
 	max-width: 90%;
 	max-height: 90%;
 	border-radius: 12px;
@@ -114,34 +133,43 @@ h2 {
 	transition: transform 0.2s;
 }
 
-.btn {
-	padding: 5px;
-	margin: 5px;
-	cursor: var(--pointer);
-	font-family: "VT323", monospace;
-	font-size: 20px;
-	color: var(--color-text);
-	background-color: var(--color-background);
-	border: 2px dashed var(--color-main);
-	border-radius: 10px;
+
+
+/* Main */
+.content {
+	width: 100%;
+	max-width: 100%;
+	margin: auto;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.box {
+	width: calc(100% - 60px);
+	max-width: 800px;
+	margin: 30px auto;
+	padding: 20px 32px;
+	box-sizing: border-box;
+	border-radius: var(--radius);
+	text-align: center;
+	background-color: var(--surface);
+	box-shadow: var(--glow);
 }
 
 
+/* Legal */
+.license-details,
+.license-details * {
+	text-align: left;
+}
 
-/* Mobile View */
-@media (max-width: 768px) {
-	body {
-		margin: 0;
-		padding: 0;
-		display: flex;
-		flex-direction: column;
-		background: url("/assets/backgrounds/phone_background.webp") no-repeat center center fixed;
-		background-size: cover;
-		font-family: "VT323", monospace;
-		font-size: 18px;
-		color: var(--color-text);
-		cursor: var(--cursor);
-	}
+.license-details {
+	display: none;
+}
+
+.license-details.is-open {
+	display: block;
 }
 
 
@@ -421,6 +449,19 @@ body.easy-font select {
 
 /* Mobile View */
 @media (max-width: 768px) {
+	body {
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		background: url("/assets/backgrounds/phone_background.webp") no-repeat center center fixed;
+		background-size: cover;
+		font-family: "VT323", monospace;
+		font-size: 18px;
+		color: var(--color-text);
+		cursor: var(--cursor);
+	}
+
 	.site-header {
 		padding: 14px 15px;
 	}
@@ -505,24 +546,4 @@ body.easy-font select {
 		grid-column: 2;
 		grid-row: 1;
 	}
-}
-
-
-
-/* 404 */
-.lost-content {
-	min-height: 100vh;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-}
-
-.lost-box {
-	padding: 15px 32px 15px 32px;
-	border-radius: 10px;
-	width: fit-content;
-	text-align: center;
-	background-color: var(--color-background);
-	box-shadow: 0 0 10px var(--color-main);
 }
