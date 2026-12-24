@@ -18,7 +18,6 @@
 
 
 
-
 .image-wrapper {
 	position: relative;
 	display: flex;
@@ -191,7 +190,6 @@
 	}
 
 	.explore-section > h2 {
-		margin: 5px 0 15px;
 		max-width: calc(100% - 30px);
 	}
 

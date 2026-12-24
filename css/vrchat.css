@@ -1,22 +1,5 @@
-.content {
-	width: 100%;
-	max-width: 100%;
-	margin: auto;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-}
-
-.box {
-	width: calc(100% - 60px);
+.info-box {
 	max-width: 900px;
-	margin: 30px auto;
-	padding: 15px 32px 15px 32px;
-	box-sizing: border-box;
-	border-radius: 10px;
-	text-align: center;
-	background-color: var(--color-background);
-	box-shadow: 0 0 10px var(--color-main);
 	display: flex;
 	align-items: center;
 	gap: 32px;
@@ -159,15 +142,12 @@
 		cursor: var(--cursor);
 	}
 
-	.box {
+	.info-box {
 		width: calc(100% - 30px);
 		padding: 15px;
+		align-items: center;
 		flex-direction: column;
 		gap: 20px;
-	}
-
-	.info-box {
-		align-items: center;
 	}
 
 	.divider {
