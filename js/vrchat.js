@@ -12,7 +12,7 @@ await Promise.all([
 
 // gallery
 const gallery = document.getElementById("gallery");
-const maxImage = 156;
+const maxImage = 167;
 const imagePath = "/assets/vrchat/vrchat NUMBER.webp";
 
 for (let imageNumber = maxImage; imageNumber >= 1; imageNumber--) {
