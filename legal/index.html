@@ -18,7 +18,7 @@
 
 	<div id="header"></div>
 
-	<div class="content">
+	<main class="content">
 		<div class="box" id="about">
 			<h2>About</h2>
 			<p>
@@ -31,7 +31,7 @@
 
 			<p>This site is hosted and delivered through Cloudflare. When you visit, Cloudflare processes connection and request data, including your IP address, to deliver and protect the site. Cloudflare also provides traffic and security analytics to the site operator. The exact data and retention depend on the Cloudflare products and account settings in use. More information is available in <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's Privacy Policy</a> and its <a href="https://developers.cloudflare.com/analytics/types-of-analytics/" target="_blank" rel="noopener noreferrer">Analytics documentation</a>.</p>
 			<p>This website's code does not currently set any optional advertising or analytics cookies. Your theme and font choices are saved in your browser's local storage so the site can remember them; they are not used for analytics. Cloudflare may use technically necessary cookies for security or service operation (see <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/" target="_blank" rel="noopener noreferrer">Cloudflare's cookie information</a>). If optional cookies or other consent-based data collection are added, they will be described here and will not be enabled before you choose to allow them.</p>
-			<p>The optional ip terminal command requests your public IP address from <a href="https://mintypaws.de/api/ip">/api/ip</a>. That request is sent only after you enter the command. The endpoint is intended to be a Cloudflare Worker(Not an actual human, just a bot) that returns the address to display in the terminal; the site does not send it to any IP lookup service or getting stored.</p>
+			<p>The optional ip terminal command requests your public IP address from <a href="https://mintypaws.de/api/ip">/api/ip</a>. That request is sent only after you enter the command. The endpoint is a Cloudflare Worker that returns the address for display in the terminal. The site does not send it to an IP lookup service or store it.</p>
 		</div>
 
 		<div class="box" id="imprint">
@@ -44,7 +44,7 @@
 				Email: <a href="mailto:contact@mintypaws.de">contact@mintypaws.de</a><br><br>
 
 				The Website's source code is openly available on GitHub:<br>
-				<a href="https://github.com/MintDraccoon/MintDraccoon.github.io" target="_blank">github.com/MintDraccoon/MintDraccoon.github.io</a>
+				<a href="https://github.com/MintDraccoon/MintDraccoon.github.io" target="_blank" rel="noopener noreferrer">github.com/MintDraccoon/MintDraccoon.github.io</a>
 			</p>
 		</div>
 
@@ -54,13 +54,13 @@
 				&copy; 2026 MintDraccoon. All rights reserved.<br><br>
 				You may view, study and modify this website's source code locally for personal learning. You may not republish it, use it as the basis for a public website, sell it or reuse its original assets without permission.
 			</p>
-			<button class="btn" id="license-toggle" aria-expanded="false" aria-controls="license-details">Show full license</button>
+			<button class="btn" id="license-toggle" type="button" aria-expanded="false" aria-controls="license-details">Show full license</button>
 
 			<div class="license-details" id="license-details">
 				<h1>© 2026 MintDraccoon. All rights reserved.</h1>
 
 				<h2>1. Overview</h2>
-				<p>This repository contains source code, original assets, and third-party content used for the MintDraccoon website.<br><br></p>
+				<p>This repository contains source code, original assets, and third-party content used for the MintDraccoon website.</p>
 
 				<p>This license applies only to the original work created by MintDraccoon. Third-party content is excluded from this license and remains subject to the respective license or terms of its original creator or provider.</p>
 
@@ -183,42 +183,10 @@
 				<p>Material previously distributed under an earlier version of this license remains subject to the terms applicable to that version, unless otherwise agreed or required by applicable law.</p>
 			</div>
 		</div>
-	</div>
+	</main>
 
 	<div id="footer"></div>
 
-	<script type="module">
-		import { initLoader, loadComponent } from '/js/main.js';
-
-		initLoader();
-
-		await Promise.all([
-			loadComponent("/html/header.html", "header"),
-			loadComponent("/html/footer.html", "footer")
-		]).catch(console.error);
-
-
-
-		// Expand License
-		function toggleLicense() {
-	    const details = document.getElementById("license-details");
-	    const button = document.getElementById("license-toggle");
-	    const isOpen = details.classList.toggle("is-open");
-	    button.setAttribute("aria-expanded", isOpen);
-	    button.textContent = isOpen ? "Show less" : "Show full license";
-		}
-
-
-
-		// Initializing Buttons
-		function initializeButtons() {
-			const licenseButton = document.getElementById("license-toggle");
-	    if (licenseButton) {
-	        licenseButton.addEventListener("click", toggleLicense);
-	    }
-		}
-
-		initializeButtons();
-	</script>
+	<script type="module" src="/js/legal.js"></script>
 </body>
 </html>

@@ -119,9 +119,9 @@ function initSiteSettings(header) {
 		document.body.classList.toggle("easy-font", font === "readable");
 		themeToggle.textContent = theme === "light" ? "☀️" : "🌙";
 		themeToggle.setAttribute("aria-pressed", theme === "light");
-		themeToggle.setAttribute("aria-label", "Light mode");
+		themeToggle.setAttribute("aria-label", theme === "light" ? "Switch to dark mode" : "Switch to light mode");
 		fontToggle.setAttribute("aria-pressed", font === "readable");
-		fontToggle.setAttribute("aria-label", "Readable font");
+		fontToggle.setAttribute("aria-label", font === "readable" ? "Use the retro font" : "Use a simpler font");
 	};
 
 	themeToggle.addEventListener("click", () => {
@@ -150,6 +150,7 @@ export function initEnlargeable() {
 		if (!img) return;
 
 		const lightbox = document.createElement("div");
+		const previousFocus = document.activeElement;
 		lightbox.classList.add("image-lightbox");
 		lightbox.setAttribute("role", "dialog");
 		lightbox.setAttribute("aria-modal", "true");
@@ -167,6 +168,7 @@ export function initEnlargeable() {
 		const closeLightbox = () => {
 			lightbox.remove();
 			document.removeEventListener("keydown", handleKeydown);
+			if (previousFocus instanceof HTMLElement) previousFocus.focus();
 		};
 
 		const handleKeydown = (keyEvent) => {

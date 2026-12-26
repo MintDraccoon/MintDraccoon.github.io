@@ -13,7 +13,7 @@ await Promise.all([
 // gallery
 const gallery = document.getElementById("gallery");
 const maxImage = 156;
-const imagePath = "../assets/vrchat/vrchat NUMBER.webp";
+const imagePath = "/assets/vrchat/vrchat NUMBER.webp";
 
 for (let imageNumber = maxImage; imageNumber >= 1; imageNumber--) {
 	const item = document.createElement("div");
@@ -66,6 +66,7 @@ async function loadImage(item, imageNumber, index) {
 		imageElement.src = URL.createObjectURL(imageData);
 
 		await imageElement.decode();
+		URL.revokeObjectURL(imageElement.src);
 
 		water.style.setProperty("--progress", "100%");
 
@@ -80,8 +81,12 @@ async function loadImage(item, imageNumber, index) {
 }
 
 async function loadImages() {
-	for (let index = 0; index < gallery.children.length; index++) {
-		await loadImage(gallery.children[index], maxImage - index, index);
+	const batchSize = 4;
+	for (let start = 0; start < gallery.children.length; start += batchSize) {
+		const batch = Array.from(gallery.children).slice(start, start + batchSize);
+		await Promise.all(batch.map((item, offset) =>
+			loadImage(item, maxImage - start - offset, start + offset)
+		));
 	}
 }
 
